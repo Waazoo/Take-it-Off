@@ -1,0 +1,75 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 ================================================================\
+      CART READER: TOWER OF LENSES \'97 A MEMORY-FREE VISION SYSTEM\
+================================================================\
+\
+FILE: CART_READER_TOWER_OF_LENSES_CONCEPT.txt\
+VERSION: 1.0\
+AUTHOR: You (the architect)\
+DATE: November 2025\
+\
+================================================================\
+THE CORE IDEA \'97 IN ONE SENTENCE\
+================================================================\
+\
+"Don\'92t merge the spreadsheets.  \
+ Just look at one through many lenses."\
+\
+================================================================\
+WHAT IS A "CART"?\
+================================================================\
+\
+A "cart" is a spreadsheet file \'97 Excel, CSV, etc.\
+\
+There are TWO types:\
+\
+1. SOURCE CART (only 1)\
+   \'95 The raw truth\
+   \'95 The data you want to SEE\
+   \'95 Example: production_log.xlsx\
+\
+2. LENS CARTS (many)\
+   \'95 Small filter or highlight rules\
+   \'95 Never change the source\
+   \'95 Example: defects.xlsx, west_region.xlsx\
+\
+================================================================\
+WHAT IS THE "TOWER OF LENSES"?\
+================================================================\
+\
+A stack of filters applied ONE BY ONE to the source stream.\
+\
+Imagine a microscope:\
+\
+[ SOURCE CART ]  \
+      \uc0\u8595 \
+[ LENS 1: "only defective units" ]  \
+      \uc0\u8595 \
+[ LENS 2: "only West region" ]  \
+      \uc0\u8595 \
+[ LENS 3: "highlight rush orders" ]  \
+      \uc0\u8595 \
+[ OUTPUT: filtered + annotated view ]\
+\
+Each lens asks:  \
+"Can this row pass through me?"\
+\
+================================================================\
+HOW IT WORKS \'97 STEP BY STEP\
+================================================================\
+\
+1. Plug SOURCE CART \uc0\u8594  streamed row-by-row (no RAM load)\
+2. Plug LENS 1 \uc0\u8594  loaded as rule set (e.g., list of product_ids)\
+3. Plug LENS 2 \uc0\u8594  another rule set\
+4. Run the TOWER:\
+   ```python\
+   for row in source_stream:\
+       if lens1.allow(row) and lens2.allow(row):\
+           row = lens2.annotate(row)\
+           write(row)}
